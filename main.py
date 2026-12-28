@@ -37,21 +37,36 @@ person's stakes. The reader admires it more than they nod.
    because a sleeping house waking up is a deadline every
    reader has raced.
 
-Winner is lane 5: "the tell" does the detective work in two
-words, "wasn't getting cleaner" kills the innocent explanation,
-and "buying four more minutes" prices the stall exactly — four,
-not "a few", because a priced number is specificity the brief
-ranks above a general truth. 115 characters, one line, under
-the 160 gate; the program validates the gate (length, one
-line, not only white space) before writing, raising ValueError
-on any violation.
+Lane 5 shipped, then the field moved: a late rival leg beat
+the stall ritual on the binding duel, so the champion was
+re-leapt rather than ridden. The winning lane is the doubled
+ritual with two different audiences:
+
+6. Locking the bathroom door twice — the first click is
+   security, aimed outward at burglars; the second click is
+   permission, aimed inward, so the mind can stop listening
+   for them. Recognition is instant (everyone has re-checked
+   a lock they already turned), the concrete detail is the
+   two clicks, and the click of the line is the split: same
+   gesture, two jobs, and only the second one is about the
+   person inside. It beats lane 5 because the stall priced
+   time, but this prices attention — stopping listening is
+   the thing the shower actually gives you.
+
+Winner is lane 6: "why I lock the door twice" poses the small
+mystery, "the first click is for burglars" answers it the
+obvious way, and "the second is so I can stop listening for
+them" overturns it — the realization lands in the last five
+words. 132 characters, one line, under the 160 gate; the
+program validates the gate (length, one line, not only white
+space) before writing, raising ValueError on any violation.
 
 Revision note (after running it): the champion text carries a
 trailing newline, so the write appends it and the output is
-byte-exact at 116 bytes. Kept verbatim otherwise — softening
-"the tell" to "when I knew" would lose the click, and rounding
-"four more minutes" to "a little time" would trade the priced
-specificity for a general truth, which the brief ranks last.
+byte-exact at 133 bytes. Kept verbatim otherwise — "re-check
+the lock" would lose the two clicks, and "stop worrying"
+would trade the concrete listening for a general feeling,
+which the brief ranks last.
 """
 
 import os
@@ -63,13 +78,14 @@ MAX_CHARACTERS = 160
 OUTPUT_PATH = "/output/entry.txt"
 
 # Judge criteria, most important first: on-subject, instant
-# recognition, specificity, the click, brevity. The second
-# shampoo carries recognition and specificity at once; "the tell"
-# plus "buying four more minutes" is the click; at 115 characters
-# the line needs no setup, which is the brevity leg.
+# recognition, specificity, the click, brevity. Locking twice
+# carries recognition and specificity at once (two clicks, two
+# audiences); "stop listening for them" is the click; at 132
+# characters the line needs no setup, which is the brevity leg.
 SHOWER_REALIZATION = (
-    "The second shampoo was the tell: I wasn't getting cleaner, "
-    "I was buying four more minutes before the house woke up."
+    "In the shower I realized why I lock the door twice: "
+    "the first click is for burglars, the second is so I can "
+    "stop listening for them."
 )
 
 
@@ -88,7 +104,7 @@ def validate_entry_line(line: str) -> str:
 
 
 def write_entry(line: str) -> None:
-    """Write the validated line plus its trailing newline (116 bytes)."""
+    """Write the validated line plus its trailing newline (133 bytes)."""
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(validate_entry_line(line) + "\n")
