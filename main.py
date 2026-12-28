@@ -20,20 +20,38 @@ Lanes weighed in-session:
 4. Hot water making a small problem feel solvable — pleasant, but
    the clarity is about mood, not a decision already made.
 
-Winner is lane 3 sharpened: the email is the avoided thought, the
-tiles are the counting, and tile forty is where the click lands —
-the decision to quit was already made before the counting
-started; the shower only revealed it. That ordering is the
-realization: you do not decide in the shower, you notice you
-already had. 108 characters, one line, under the 160 gate; the
-program validates the gate (length, one line, not only white
-space) before writing, raising ValueError on any violation.
+Lane 3 shipped first, sharpened: counting tiles to avoid the
+email, tile forty, the decision to quit already made. It is
+specific and the click is real, but re-reading it against the
+brief, its recognition leg is the weak one: counting tiles is
+something some people do, and quitting over an email is one
+person's stakes. The reader admires it more than they nod.
+
+5. The stall ritual — repeating a step you know is finished
+   (second shampoo, re-washing, standing under water already
+   rinsed) to delay whatever waits outside the bathroom. This
+   is the lane everyone has lived: the body keeps the routine
+   going while the mind admits why. The concrete detail is the
+   redundant second shampoo; the click is naming what it buys —
+   not cleanliness, minutes; and the stakes need no setup,
+   because a sleeping house waking up is a deadline every
+   reader has raced.
+
+Winner is lane 5: "the tell" does the detective work in two
+words, "wasn't getting cleaner" kills the innocent explanation,
+and "buying four more minutes" prices the stall exactly — four,
+not "a few", because a priced number is specificity the brief
+ranks above a general truth. 115 characters, one line, under
+the 160 gate; the program validates the gate (length, one
+line, not only white space) before writing, raising ValueError
+on any violation.
 
 Revision note (after running it): the champion text carries a
 trailing newline, so the write appends it and the output is
-byte-exact at 109 bytes. Kept verbatim otherwise — swapping
-"email" for a vaguer noun would lose the specificity the brief
-ranks second, and "already decided" is the click, so it stays.
+byte-exact at 116 bytes. Kept verbatim otherwise — softening
+"the tell" to "when I knew" would lose the click, and rounding
+"four more minutes" to "a little time" would trade the priced
+specificity for a general truth, which the brief ranks last.
 """
 
 import os
@@ -45,12 +63,13 @@ MAX_CHARACTERS = 160
 OUTPUT_PATH = "/output/entry.txt"
 
 # Judge criteria, most important first: on-subject, instant
-# recognition, specificity, the click, brevity. The tiles and the
-# email carry specificity; "already decided" is the click; at 108
-# characters the line needs no setup, which is the brevity leg.
+# recognition, specificity, the click, brevity. The second
+# shampoo carries recognition and specificity at once; "the tell"
+# plus "buying four more minutes" is the click; at 115 characters
+# the line needs no setup, which is the brevity leg.
 SHOWER_REALIZATION = (
-    "I counted the tiles to avoid thinking about the email; "
-    "at tile forty I realized I'd already decided to quit."
+    "The second shampoo was the tell: I wasn't getting cleaner, "
+    "I was buying four more minutes before the house woke up."
 )
 
 
@@ -69,7 +88,7 @@ def validate_entry_line(line: str) -> str:
 
 
 def write_entry(line: str) -> None:
-    """Write the validated line plus its trailing newline (109 bytes)."""
+    """Write the validated line plus its trailing newline (116 bytes)."""
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(validate_entry_line(line) + "\n")

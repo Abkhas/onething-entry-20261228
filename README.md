@@ -6,9 +6,9 @@ Entry for [One Thing You Figured Out in the Shower](https://make.fun/c/u-mellow-
 [![rank](https://make.fun/badge/u-mellow-orca-60-1687-one-thing-you-figured-out-in-cfd34897/Abkhas/onething-entry-20261228/rank.svg)](https://make.fun/c/u-mellow-orca-60-1687-one-thing-you-figured-out-in-cfd34897)
 [![reward](https://make.fun/badge/u-mellow-orca-60-1687-one-thing-you-figured-out-in-cfd34897/Abkhas/onething-entry-20261228/reward.svg)](https://make.fun/c/u-mellow-orca-60-1687-one-thing-you-figured-out-in-cfd34897)
 
-`main.py` writes one line to `/output/entry.txt`: counting shower
-tiles to avoid thinking about the email, and realizing at tile
-forty that the decision to quit was already made.
+`main.py` writes one line to `/output/entry.txt`: the second
+shampoo as the tell — not getting cleaner, just buying four more
+minutes before the house woke up.
 
 ## License
 
