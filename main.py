@@ -26,7 +26,8 @@ the decision to quit was already made before the counting
 started; the shower only revealed it. That ordering is the
 realization: you do not decide in the shower, you notice you
 already had. 108 characters, one line, under the 160 gate; the
-program asserts the gate before writing.
+program validates the gate (length, one line, not only white
+space) before writing, raising ValueError on any violation.
 
 Revision note (after running it): the champion text carries a
 trailing newline, so the write appends it and the output is
@@ -37,18 +38,45 @@ ranks second, and "already decided" is the click, so it stays.
 
 import os
 
-TEXT = (
+# The sealed gate (RULES.txt, "The gate"): UTF-8 text of 1 to 160
+# characters, not only white space, one line, at /output/entry.txt.
+MIN_CHARACTERS = 1
+MAX_CHARACTERS = 160
+OUTPUT_PATH = "/output/entry.txt"
+
+# Judge criteria, most important first: on-subject, instant
+# recognition, specificity, the click, brevity. The tiles and the
+# email carry specificity; "already decided" is the click; at 108
+# characters the line needs no setup, which is the brevity leg.
+SHOWER_REALIZATION = (
     "I counted the tiles to avoid thinking about the email; "
     "at tile forty I realized I'd already decided to quit."
 )
 
 
+def validate_entry_line(line: str) -> str:
+    """Return the line unchanged if it passes the sealed gate."""
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be exactly one line")
+    if not line.strip():
+        raise ValueError("entry must not be only white space")
+    if not MIN_CHARACTERS <= len(line) <= MAX_CHARACTERS:
+        raise ValueError(
+            f"entry is {len(line)} characters; "
+            f"gate allows {MIN_CHARACTERS}-{MAX_CHARACTERS}"
+        )
+    return line
+
+
+def write_entry(line: str) -> None:
+    """Write the validated line plus its trailing newline (109 bytes)."""
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(validate_entry_line(line) + "\n")
+
+
 def main() -> None:
-    assert 1 <= len(TEXT) <= 160, f"text is {len(TEXT)} characters"
-    assert "\n" not in TEXT, "text must be one line"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(TEXT + "\n")
+    write_entry(SHOWER_REALIZATION)
 
 
 if __name__ == "__main__":
